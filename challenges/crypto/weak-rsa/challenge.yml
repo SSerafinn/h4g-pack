@@ -1,0 +1,15 @@
+name: Brittle Keys
+author: SPUP SITE — Hack4Gov mock
+category: Crypto
+description: Someone generated an RSA key carelessly and the two primes ended up suspiciously close together. Recover the plaintext.
+value: 150
+type: standard
+flags:
+- H4G{sm4ll_pr1m3s_br34k_rs4}
+hints:
+- content: The primes p and q are very close, so Fermat factorization cracks n instantly. Try RsaCtfTool --attack fermat, or factordb.
+  cost: 15
+state: visible
+version: '0.1'
+files:
+- dist/key.txt

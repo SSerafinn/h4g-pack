@@ -1,0 +1,16 @@
+name: Document Leak
+author: SPUP SITE — Hack4Gov mock
+category: Osint
+description: This PDF memo was shared publicly. The visible text is boring; the file's properties are
+  not.
+value: 50
+type: standard
+flags:
+- H4G{4uth0r_f13ld_t3lls_4ll}
+hints:
+- content: 'Document metadata: author, title, keywords. exiftool or file properties.'
+  cost: 5
+state: visible
+version: '0.1'
+files:
+- dist/memo.pdf

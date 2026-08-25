@@ -1,0 +1,14 @@
+name: Version Control Leak
+author: SPUP SITE — Hack4Gov mock
+category: Misc
+description: A developer removed a secret from the code but forgot that git remembers everything. The
+  .git directory is included.
+value: 150
+type: standard
+flags:
+- H4G{c0mm1t_h1st0ry_n3v3r_f0rg3ts}
+hints:
+- content: git log, git show. Check what an earlier commit contained.
+  cost: 15
+state: visible
+version: '0.1'

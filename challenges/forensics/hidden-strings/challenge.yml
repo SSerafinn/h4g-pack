@@ -1,0 +1,16 @@
+name: Hidden In Plain Sight
+author: SPUP SITE — Hack4Gov mock
+category: Forensics
+description: Our analyst recovered a suspicious file from a seized machine. It looks like junk, but something
+  readable is buried inside.
+value: 50
+type: standard
+flags:
+- H4G{str1ngs_r3v34ls_th3_s3cr3t}
+hints:
+- content: Not everything printable in a binary is random.
+  cost: 5
+state: visible
+version: '0.1'
+files:
+- dist/recovered.bin

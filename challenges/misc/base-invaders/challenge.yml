@@ -1,0 +1,15 @@
+name: Base Invaders
+author: SPUP SITE — Hack4Gov mock
+category: Misc
+description: A warm-up. Someone left a message in ones and zeros.
+value: 25
+type: standard
+flags:
+- H4G{b1n4ry_t0_4sc11_w4rmup}
+hints:
+- content: Binary, 8 bits per character, to ASCII.
+  cost: 5
+state: visible
+version: '0.1'
+files:
+- dist/message.txt

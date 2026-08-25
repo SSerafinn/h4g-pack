@@ -1,0 +1,16 @@
+name: Packet Hunt
+author: SPUP SITE — Hack4Gov mock
+category: Forensics
+description: We captured traffic from a compromised workstation. Someone exfiltrated a credential in plaintext
+  over HTTP.
+value: 150
+type: standard
+flags:
+- H4G{f0ll0w_th3_tcp_str34m_h0m3}
+hints:
+- content: Open in Wireshark. Follow HTTP streams and check POST requests.
+  cost: 15
+state: visible
+version: '0.1'
+files:
+- dist/capture.pcap

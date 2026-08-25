@@ -1,0 +1,15 @@
+name: Locked Archive
+author: SPUP SITE — Hack4Gov mock
+category: Misc
+description: A password-protected archive. The password is weak and almost certainly in a famous wordlist.
+value: 100
+type: standard
+flags:
+- H4G{w34k_p4ssw0rds_cr4ck_f4st}
+hints:
+- content: fcrackzip or john with rockyou.txt. The password is a common one.
+  cost: 10
+state: visible
+version: '0.1'
+files:
+- dist/secret.zip

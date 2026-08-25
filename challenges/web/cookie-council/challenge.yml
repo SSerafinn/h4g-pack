@@ -1,0 +1,20 @@
+name: Cookie Council
+author: SPUP SITE — Hack4Gov mock
+category: Web
+description: 'You''re logged in as a guest. The bakery gives everyone the same kind of cookie. Site runs
+  locally on port 8003.
+
+
+  [Web challenge — host the provided Docker container and give teams the URL.]'
+value: 100
+type: standard
+flags:
+- H4G{tr4v3l1ng_c00k13s_gr4nt_4dm1n}
+hints:
+- content: Inspect your cookies after logging in.
+  cost: 10
+- content: What does role=guest suggest you could change?
+  cost: 10
+state: visible
+version: '0.1'
+connection_info: http://CHANGE_ME:PORT

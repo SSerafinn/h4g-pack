@@ -1,0 +1,15 @@
+name: Vigenere Vault
+author: SPUP SITE — Hack4Gov mock
+category: Crypto
+description: A classic polyalphabetic cipher guards this one. The key is a word every SPUP student knows.
+value: 100
+type: standard
+flags:
+- H4G{v1g3n3r3_k3ys_unl0ck_4ll}
+hints:
+- content: 'Vigenere cipher. The key is: PAULINIAN'
+  cost: 10
+state: visible
+version: '0.1'
+files:
+- dist/cipher.txt

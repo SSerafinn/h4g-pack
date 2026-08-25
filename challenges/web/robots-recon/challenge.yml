@@ -1,0 +1,18 @@
+name: Robots Recon
+author: SPUP SITE — Hack4Gov mock
+category: Web
+description: 'The city portal seems to be hiding an admin note. The web crawler config might point the
+  way. Site runs locally on port 8001.
+
+
+  [Web challenge — host the provided Docker container and give teams the URL.]'
+value: 50
+type: standard
+flags:
+- H4G{r0b0ts_kn0w_the_h1dden_p4ths}
+hints:
+- content: What file tells search engines where NOT to look?
+  cost: 5
+state: visible
+version: '0.1'
+connection_info: http://CHANGE_ME:PORT

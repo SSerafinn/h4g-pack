@@ -1,0 +1,18 @@
+name: Where Was This Taken
+author: SPUP SITE — Hack4Gov mock
+category: Osint
+description: 'A field agent sent this photo but forgot to say where they were. The camera remembers, even
+  if they don''t. Flag format: H4G{<lat_whole><lon_whole>_<CITY>} e.g. H4G{14_121_MANILA}.'
+value: 100
+type: standard
+flags:
+- H4G{17_121_TUGUEGARAO}
+hints:
+- content: Images carry GPS metadata. exiftool.
+  cost: 10
+- content: Round each coordinate to a whole number; the city is a regional capital in Cagayan Valley.
+  cost: 10
+state: visible
+version: '0.1'
+files:
+- dist/fieldphoto.jpg

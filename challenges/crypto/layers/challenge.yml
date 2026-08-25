@@ -1,0 +1,15 @@
+name: Onion Layers
+author: SPUP SITE — Hack4Gov mock
+category: Crypto
+description: Intercepted string. It's been wrapped several times over. Peel it back.
+value: 50
+type: standard
+flags:
+- H4G{p33l1ng_th3_3nc0d1ng_0n10n}
+hints:
+- content: Base64, then Base32, then hex, then ROT13. CyberChef's your friend.
+  cost: 5
+state: visible
+version: '0.1'
+files:
+- dist/message.txt

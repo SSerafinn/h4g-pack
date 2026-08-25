@@ -1,0 +1,20 @@
+name: Council Login
+author: SPUP SITE — Hack4Gov mock
+category: Web
+description: 'The Luntiang Lungsod council login only lets in registered officials. Or does it? Site runs
+  locally on port 8002.
+
+
+  [Web challenge — host the provided Docker container and give teams the URL.]'
+value: 150
+type: standard
+flags:
+- H4G{sql_1nj3ct10n_1s_st1ll_number_1}
+hints:
+- content: The username field talks directly to the database.
+  cost: 15
+- content: Try making the WHERE clause always true.
+  cost: 15
+state: visible
+version: '0.1'
+connection_info: http://CHANGE_ME:PORT

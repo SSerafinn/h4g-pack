@@ -1,0 +1,65 @@
+# Hack4Gov mock — full hosting stack.
+# `docker compose up -d` brings up the CTFd scoreboard + the 3 web challenges.
+# The other 11 challenges are files, loaded into CTFd via deploy-challenges.sh.
+name: h4g-mock
+
+services:
+  ctfd:
+    image: ctfd/ctfd:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"          # scoreboard -> http://<host>:8000
+    environment:
+      - UPLOAD_FOLDER=/var/uploads
+      - DATABASE_URL=mysql+pymysql://ctfd:${MYSQL_PASSWORD:-ctfd}@db/ctfd
+      - REDIS_URL=redis://cache:6379
+      - WORKERS=2
+      - LOG_FOLDER=/var/log/CTFd
+      - SECRET_KEY=${SECRET_KEY:-change-me-please}
+    volumes:
+      - ctfd_uploads:/var/uploads
+      - ctfd_logs:/var/log/CTFd
+    depends_on:
+      - db
+      - cache
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-ctfd_root}
+      - MARIADB_USER=ctfd
+      - MARIADB_PASSWORD=${MYSQL_PASSWORD:-ctfd}
+      - MARIADB_DATABASE=ctfd
+    volumes:
+      - db_data:/var/lib/mysql
+    command: [mysqld, --character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --wait_timeout=28800]
+
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+  # --- web challenges (built from the challenge pack) ---
+  web-robots:
+    build: ../challenges/web/robots-recon/dist
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+  web-login:
+    build: ../challenges/web/login-bypass/dist
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+  web-cookie:
+    build: ../challenges/web/cookie-council/dist
+    restart: unless-stopped
+    ports:
+      - "8003:8003"
+
+volumes:
+  ctfd_uploads:
+  ctfd_logs:
+  db_data:
+  redis_data:
